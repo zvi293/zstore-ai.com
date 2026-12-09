@@ -249,20 +249,6 @@
     });
   }
 
-  /* ============================================================ keep the WhatsApp bead off the keys and the job pills
-     Page-scoped: while the keyboard or the job list crosses the bottom band where the bead floats, .sv-hold-wa on
-     <main> lets services.css tuck the bead away (app.js keeps deciding everything else about it). */
-  var mainEl = $('#main');
-  var holdEls = [$('.sv-case'), $('[data-sv-jobs]')].filter(Boolean);
-  if (mainEl && holdEls.length && hasIO) {
-    var holding = new Set();
-    var hio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) holding.add(en.target); else holding.delete(en.target); });
-      mainEl.classList.toggle('sv-hold-wa', holding.size > 0);
-    }, { rootMargin: '-86% 0px 0px 0px' });
-    holdEls.forEach(function (el) { hio.observe(el); });
-  }
-
   /* ============================================================ job rows: beads roll on touch screens */
   var jobs = $$('[data-sv-jobs] .sv-job');
   if (jobs.length && hasIO && window.matchMedia('(hover: none)').matches) {

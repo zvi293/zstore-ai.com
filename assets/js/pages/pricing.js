@@ -252,13 +252,6 @@
     measure(); paint();
     if ('ResizeObserver' in window && stage) new ResizeObserver(() => { measure(); paint(); }).observe(stage);
     addEventListener('zs:motion', () => { if (still()) kick(); });
-    // phones/tablets: the shared WhatsApp bead steps aside while the scale is on screen, so it never covers a
-    // weight or the summary pill (page-scoped: only toggles a class on <html> that pricing.css reads)
-    if ('IntersectionObserver' in window) {
-      const narrow = matchMedia('(max-width: 1023px)');
-      const wo = new IntersectionObserver(es => es.forEach(en => root.classList.toggle('pr-wa-away', en.isIntersecting && narrow.matches)), { rootMargin: '0px 0px -40px 0px' });
-      wo.observe(scale);
-    }
     // first visit: a small settle when the scale scrolls into view, so it reads as a physical object
     if ('IntersectionObserver' in window && stage) {
       const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.disconnect(); if (!still()) { ang = 2; vel = 0; kick(-30); } } }), { threshold: 0.5 });

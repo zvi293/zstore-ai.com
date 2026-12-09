@@ -263,18 +263,6 @@
     form.addEventListener('input', () => form.classList.remove('is-sent'));
   }
 
-  /* ------------------------------------------------------------ 5. WhatsApp bead steps aside over the form and the clock
-     (on phones its corner would sit on the submit button, the time sentence and Back to now) */
-  const quietOver = [form, $('#hours') || oc].filter(Boolean);
-  if (quietOver.length && 'IntersectionObserver' in window) {
-    const inView = new Set();
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) inView.add(e.target); else inView.delete(e.target); });
-      document.body.classList.toggle('ct-quiet', inView.size > 0);
-    }, { rootMargin: '0px 0px -10% 0px' });
-    quietOver.forEach(t => io.observe(t));
-  }
-
   /* ------------------------------------------------------------ 6. The postcard gets its stamp and postmark when it
      scrolls into view (it lives below the fold now); CSS shows the final state without JS or with motion off */
   const post = $('.ct-post');

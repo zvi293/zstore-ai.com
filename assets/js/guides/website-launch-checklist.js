@@ -271,18 +271,6 @@
     if (launched) $('.lc-read-t', rows.before).textContent = 'All nine on. Launched.';
   }
 
-  /* ============================================================ keep the WhatsApp bead off the console + CTA pair */
-  const mainEl = $('#main');
-  const holdEls = [$('[data-lc-console]'), $('.lc-crew .btn-row')].filter(Boolean);
-  if (mainEl && holdEls.length && hasIO) {
-    const holding = new Set();
-    const hio = new IntersectionObserver(entries => {
-      entries.forEach(en => { if (en.isIntersecting) holding.add(en.target); else holding.delete(en.target); });
-      mainEl.classList.toggle('lc-hold-wa', holding.size > 0);
-    }, { rootMargin: '-80% 0px 0px 0px' });
-    holdEls.forEach(el => hio.observe(el));
-  }
-
   /* ============================================================ TV knobs turn with the scroll (only while the hero shows) */
   const tv = $('[data-lc-tv]'), hero = $('[data-lc-hero]');
   if (tv && hero && hasIO) {

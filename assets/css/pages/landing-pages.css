@@ -157,8 +157,6 @@ html:is(.a11y-t2, .a11y-t3) .lp-moves { justify-self: end; }
 html:is(.a11y-t2, .a11y-t3) .lp-name { hyphens: manual; }
 html:is(.a11y-t2, .a11y-t3) .lp-meter-n { font-size: 64px; }
 .lp-order .sec-title { margin-top: 14px; }
-html.lp-fab-off .wa-fab.is-on, html.lp-fab-off .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 16px; scale: .8; transition: opacity .2s, visibility 0s .2s, translate .3s var(--ease), scale .3s var(--ease); }
-html.motion-off.lp-fab-off .wa-fab.is-on, html.motion-off.lp-fab-off .wa-fab.is-on + .mail-fab { transition: none; }
 .lp-po-foot { max-width: 76ch; margin-top: 28px; color: var(--graphite); font-size: 16.5px; line-height: 1.55; }
 .lp-po-foot strong { color: var(--ink); }
 

@@ -668,57 +668,15 @@
     url.searchParams.set('text', "Hi Zvi! I came across Zstore AI and I'd love to talk about a project I have in mind.");
     link.href = url.toString();
   });
-  // the floating WhatsApp bead springs in once the visitor leaves the hero (where it would
-  // cover the CTA row on phones) and slips away again at the top. It also steps aside so it never floats over
-  // content: while the footer is on screen (the credit badge and the footer's own contact links live there), and
-  // while a guide's article is being read where the bead would sit over the copy (the TOC code sets waHold.article).
-  // Site-wide "never over copy": the spot under the bead is probed (5 points, elementsFromPoint, ~10 times a second
-  // while scrolling). Text, controls, the closing CTA slab (its own WhatsApp button and Z live there) and anything marked
-  // [data-wa-hold] under it hide the bead at once (images and figures do not: the bead may float over a picture); it only springs back after the page has been still
-  // and clear for a moment, so it never flickers between paragraphs.
-  // Page hook: dispatchEvent(new CustomEvent('zs:wa-hold', { detail: { key: 'my-dock', on: true } })).
+  // the floating WhatsApp + email beads are always on screen. On the home page only, they spring in once the
+  // visitor has scrolled a little past the header, and slip away again at the very top.
   const waFab = $('.wa-fab');
-  const waHold = { footer: false, article: false, cover: false };
-  let waSync = () => {};
   if (waFab) {
-    let waRaf = false, probeAt = 0, idle = 0;
-    const COPY = 'p,li,dt,dd,h1,h2,h3,h4,h5,h6,blockquote,figcaption,td,th,pre,label,legend,summary,a,button,input,select,textarea,[role="button"],[role="slider"],[role="tab"],[role="radio"],[role="switch"],[contenteditable],.cta-slab,[data-wa-hold]';
-    // the email bead (.mail-fab, the next sibling) rides on top of this one and follows it through CSS
-    const mailFab = waFab.nextElementSibling && waFab.nextElementSibling.matches('.mail-fab') ? waFab.nextElementSibling : null;
-    const fabs = mailFab ? [waFab, mailFab] : [waFab];
-    const ownFab = el => fabs.some(f => el === f || f.contains(el));
-    const spot = fab => {
-      const cs = getComputedStyle(fab), w = parseFloat(cs.width) || 54, vw = root.clientWidth, vh = innerHeight;
-      const x0 = vw - (parseFloat(cs.right) || 14) - w, y0 = vh - (parseFloat(cs.bottom) || 14) - w, i = 8;
-      const m = w / 2;
-      return [[x0 + m, y0 + m], [x0 + i, y0 + i], [x0 + w - i, y0 + i], [x0 + i, y0 + w - i], [x0 + w - i, y0 + w - i]];
-    };
-    // WhatsApp keeps its own "never over copy" probe. The email bead (which follows it in CSS) only vetoes the pair
-    // where it would block something to tap or a held dock, so the main contact bead doesn't lose visibility on phones.
-    const TAP = 'button,input,select,textarea,summary,label,[role="button"],[role="slider"],[role="tab"],[role="radio"],[role="switch"],[contenteditable],[data-wa-hold],.cta-slab,a:not(p a, dd a, td a, figcaption a, blockquote a)'; // links inside running prose don't count; card titles and link lists do
-    const hits = (fab, sel) => spot(fab).some(([x, y]) => {
-      const hit = document.elementsFromPoint(x, y).find(el => !ownFab(el));
-      return !!(hit && hit.closest(sel) && !hit.closest('.footer'));
-    });
-    // Phones (<768px): the copy column spans the whole width, so a text probe would keep the contact beads hidden
-    // almost everywhere. There they only step aside for something to tap or a held dock, and may float over text.
-    const covered = () => hits(waFab, innerWidth < 768 ? TAP : COPY) || (!!mailFab && hits(mailFab, TAP));
-    const pageHold = new Set(); // keys held by page code through 'zs:wa-hold'
-    const apply = () => waFab.classList.toggle('is-on', scrollY > innerHeight * 0.6 && !waHold.footer && !waHold.article && !waHold.cover && !pageHold.size);
-    const settle = () => { waHold.cover = covered(); apply(); };
-    waSync = () => {
-      waRaf = false;
-      const now = performance.now();
-      if (now - probeAt > 100) { probeAt = now; if (covered()) waHold.cover = true; }
-      clearTimeout(idle); idle = setTimeout(settle, 260);
-      apply();
-    };
-    addEventListener('scroll', () => { if (!waRaf) { waRaf = true; requestAnimationFrame(waSync); } }, { passive: true });
-    addEventListener('resize', waSync);
-    addEventListener('zs:wa-hold', e => { const d = e.detail || {}; if (!d.key) return; if (d.on) pageHold.add(String(d.key)); else pageHold.delete(String(d.key)); apply(); });
-    const foot = $('.footer');
-    if (foot && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => { waHold.footer = e.isIntersecting; apply(); }).observe(foot);
-    waSync();
+    const isHome = /^\/(index\.html)?$/.test(location.pathname);
+    const navEl = $('.nav');
+    const apply = () => waFab.classList.toggle('is-on', !isHome || scrollY > (navEl ? navEl.getBoundingClientRect().bottom : 72) + 60);
+    if (isHome) { addEventListener('scroll', apply, { passive: true }); addEventListener('resize', apply); }
+    apply();
   }
 
   const form = $('#contact-form');
@@ -889,8 +847,7 @@
        sheet in a native <dialog> through Popups, so BACK closes it like every other popup on the site. So it never
        sits over the copy while you read, the pill tucks away while you scroll down and comes back when you scroll
        up (it stays while it has focus). It also steps aside while it would cover an interactive demo: any
-       [data-toc-hide] block at least 40% in view, or a control (button, input, slider, canvas...) under it.
-       On wide screens the WhatsApp bead stays hidden while the article column reaches its lane (waHold.article). */
+       [data-toc-hide] block at least 40% in view, or a control (button, input, slider, canvas...) under it. */
   const tocRoot = $('[data-toc]');
   const tocHeads = tocRoot ? $$('h2', tocRoot).filter(h => !h.hasAttribute('data-toc-skip') && !h.closest('[data-toc-skip]')) : [];
   if (tocHeads.length >= 2) {
@@ -977,10 +934,6 @@
       const pillFocused = document.activeElement === pill;
       const wantPill = inArticle && (!goingDown || pillFocused);
       pill.classList.toggle('is-on', wantPill && (pillFocused || (!tocHideIn.size && !(innerWidth < 1100 && overControl()))));
-      // wide screens: hold the bead while the column reaches its lane. Under 1100px the copy probe decides, so the
-      // bead still shows beside pictures, demos and gaps in the article instead of vanishing for the whole read.
-      waHold.article = inArticle && innerWidth >= 1100 && r.right > innerWidth - 96;
-      waSync();
     };
     addEventListener('scroll', () => { if (!tocTick) { tocTick = true; requestAnimationFrame(tocUpdate); } }, { passive: true });
     addEventListener('resize', tocUpdate);

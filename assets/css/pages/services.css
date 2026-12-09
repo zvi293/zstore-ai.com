@@ -264,8 +264,6 @@
 .sv-vs .sec-title { font-size: clamp(32px, 3.9vw, 62px); line-height: .95; }
 .sv-vs-note { margin-top: 26px; max-width: 68ch; font-size: 17px; line-height: 1.55; color: var(--graphite); }
 
-/* the shared WhatsApp bead steps aside while it would float over the keys or the job pills (services.js sets the class) */
-.js:has(#main.sv-hold-wa) .wa-fab.is-on, .js:has(#main.sv-hold-wa) .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition-delay: 0s, .3s, 0s, 0s, 0s, 0s; }
 
 /* ============================================================ tablets and down */
 @media (max-width: 1099px) {

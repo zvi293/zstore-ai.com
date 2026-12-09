@@ -338,9 +338,9 @@ html.a11y-dark .geo-q-strip:not([aria-pressed="true"])::before { box-shadow: ins
 .motion-off .geo-skip.is-armed > li::before { opacity: 1; transform: rotate(-6deg); }
 .motion-off :is(.geo-hc-card, .geo-fan-card, .geo-q-s, .geo-q-strip, .geo-q-strip::before, .geo-q-strip::after, .geo-q-slot .geo-q-cite, .geo-q-slot .geo-q-qt, .geo-step-k, .geo-skip > li::before, .geo-au-rail i::after, .geo-au-b, .geo-au-st-q, .geo-au-st-s, .geo-q-check, .geo-q-reset) { transition: none; }
 
-/* page-scoped floating-control holds (JS toggles the classes on #main): the WhatsApp bead stays off the audit's
-   tap targets, and the "On this page" pill steps aside while the Quotable dock owns the bottom of the screen */
-.js:has(#main.geo-hold-wa) .wa-fab.is-on, .js:has(#main.geo-hold-wa) .wa-fab.is-on + .mail-fab, .js:has(#main.geo-q-dock) .toc-pill.is-on { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition-delay: 0s, .3s, 0s, 0s, 0s, 0s; }
+/* page-scoped floating-control hold (JS toggles the class on #main): the "On this page" pill steps aside while the
+   Quotable dock owns the bottom of the screen */
+.js:has(#main.geo-q-dock) .toc-pill.is-on { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition-delay: 0s, .3s, 0s, 0s, 0s, 0s; }
 @media print { .geo-q-ctrl, .geo-au-meter { display: none !important; } .geo-q-v { display: block !important; } }
 
 /* ============================================================ beauty pass 3 (2026-11-17)

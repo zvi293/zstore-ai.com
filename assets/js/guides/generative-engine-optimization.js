@@ -328,10 +328,5 @@
       say(res, yes + ' of 10 yes.', tip);
       cnt.textContent = yes + ' of 10 yes';
     }
-
-    // the WhatsApp bead would sit right over the seals on a phone: hold it while the questions fill the lower screen
-    if (mainEl && 'IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { mainEl.classList.toggle('geo-hold-wa', e.isIntersecting); }, { rootMargin: '-75% 0px 0px 0px' }).observe($('.geo-au-panel'));
-    }
   }
 })();

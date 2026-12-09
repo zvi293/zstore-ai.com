@@ -288,9 +288,6 @@ html:not(.motion-off) .gl-term.is-target::after { animation: glBead .7s var(--sp
 .gl-inline { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .2em; text-decoration-color: rgba(17,17,20,.38); font-weight: 500; color: var(--ink); }
 @media (hover: hover) { .gl-inline:hover { text-decoration-color: var(--ink); } }
 
-/* the shared WhatsApp bead steps aside while the term list is being read (page-scoped: html.gl-reading is set by
-   glossary.js only while the list is on screen), the same way it does over a guide's article */
-html.gl-reading .wa-fab.is-on, html.gl-reading .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition: opacity .3s, visibility 0s .3s, translate .45s var(--spring), scale .45s var(--spring); }
 
 /* ============================================================ tablets */
 @media (min-width: 768px) {

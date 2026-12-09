@@ -156,18 +156,6 @@
     var dock = $('[data-ec-dock]', lab), mini = $('[data-ec-mini]', lab);
     var miniS = mini && $('[data-ec-mini-s]', mini), miniH = mini && $('[data-ec-mini-h]', mini), miniB = mini ? $$('[data-ec-mini-b]', mini) : [];
     var KEYS = ['a', 'b', 'c', 'd', 'e', 'f'];
-    // phones + tablets: while the sheet sits in the bottom strip of the screen, the WhatsApp bead steps aside so it never
-    // covers the verdict chips (the bead's own probe only runs on scroll, and a drop changes the sheet without one)
-    if (dock && hasIO) {
-      var dockHold = false, narrowQ = win.matchMedia('(max-width: 767px)');
-      var holdFab = function (on) {
-        on = !!on && narrowQ.matches;
-        if (on === dockHold) return;
-        dockHold = on;
-        win.dispatchEvent(new CustomEvent('zs:wa-hold', { detail: { key: 'ec-dock', on: on } }));
-      };
-      new IntersectionObserver(function (en) { holdFab(en[en.length - 1].isIntersecting); }, { rootMargin: '-86% 0px 0px 0px', threshold: 0 }).observe(dock);
-    }
     var slotEl = {};
     KEYS.forEach(function (k) { slotEl[k] = $('[data-ec-slot="' + k + '"]', lab); });
     // x / y: the spot's centre in screen units (100 wide, 210 tall); reach follows the zones drawn on the phone

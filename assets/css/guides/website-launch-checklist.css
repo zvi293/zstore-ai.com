@@ -344,8 +344,6 @@ html:not(.js) :is(.lc-gear, .lc-lamp, .lc-read, .lc-bay, .lc-lock, .lc-status, .
 }
 .lc-crew .split-copy .btn-row { margin-top: 26px; }
 
-/* keep the WhatsApp bead off the console's switches and the CTA pair (app.js still decides everything else) */
-.js:has(#main.lc-hold-wa) .wa-fab.is-on, .js:has(#main.lc-hold-wa) .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition-delay: 0s, .3s, 0s, 0s, 0s, 0s; }
 
 /* ============================================================ Motion off: final states, nothing moves */
 .motion-off :is(.lc-stage, .lc-tv-glass i, .lc-read-t, .lc-row, .lc-ship, .lc-rocket, .lc-flame, .lc-lever, .lc-smoke i, .lc-fl, .lc-page, .lc-console, .lc-pop, .lc-area) { animation: none !important; }

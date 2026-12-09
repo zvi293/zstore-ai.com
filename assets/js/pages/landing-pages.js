@@ -418,18 +418,6 @@
     list.addEventListener('pointercancel', drop);
     list.addEventListener('lostpointercapture', e => { if (drag && e.pointerId === drag.id) drop(e); });
 
-    // ---- the shared floating WhatsApp bead would sit on the move keys at the phone's right edge: it steps aside
-    //      while the phone is on screen (page-scoped: a class on <html> that landing-pages.css keys off)
-    //      (the load-order step keys further down get the same courtesy: they run full width at the bottom right too)
-    if (hasIO) {
-      const near = new Set();
-      const io = new IntersectionObserver(es => {
-        es.forEach(e => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); });
-        root.classList.toggle('lp-fab-off', near.size > 0);
-      });
-      [$('.lp-phone', po), $('[data-lp-steps]'), $('.lp-deck-nav')].forEach(el => { if (el) io.observe(el); });
-    }
-
     // ---- start: live, reasons tucked away, sections shuffled so nothing answers its question yet
     po.classList.add('lp-live');
     const byKey = Object.fromEntries(tiles().map(t => [t.dataset.key, t]));

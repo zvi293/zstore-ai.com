@@ -270,8 +270,6 @@ html:is(.a11y-t2, .a11y-t3) .ct-key-mine { grid-column: 1 / -1; }
 .ct-more-media { margin: 0; padding: 8px; border-radius: calc(var(--r-md) + 8px); background: var(--ink); transform: rotate(-2deg); box-shadow: 0 40px 60px -34px rgba(90,20,0,.75); }
 .ct-more-media img { width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: var(--r-md); }
 
-/* the WhatsApp bead steps aside while the brief form is on screen (it would sit on the submit button) */
-body.ct-quiet .wa-fab.is-on, body.ct-quiet .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition: opacity .3s, visibility 0s .3s, translate .45s var(--spring), scale .45s var(--spring); }
 
 /* ============================================================ responsive */
 @media (max-width: 379px) {

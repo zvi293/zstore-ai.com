@@ -467,7 +467,4 @@ html.a11y-dark .mr-try { border-color: rgba(255,255,255,.26); background: rgba(2
 .motion-off .mr-org-armed .mr-gl .mr-hot { fill: var(--orange); }
 .motion-off :is(.mr-try-keep li, .mr-try-keep i), .motion-off .mr-try-keep i::after { transition: none; }
 .motion-off .mr-plate-img img, .motion-off :is(.mr-odo-k, .mr-odo-s, .mr-odo-n), .motion-off .mr-squint, .motion-off .mr-squint-eye { transition: none; }
-/* page-scoped workaround: the shared WhatsApp bead steps aside while the Look First stage is on screen, so it never
-   sits over a card or the keycap (app.js has no public hold for pages; reported to the lead) */
-html.js.mr-wa-hold .wa-fab.is-on, html.js.mr-wa-hold .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition-delay: 0s, .3s, 0s, 0s, 0s, 0s; }
 @media print { .mr-sub .mr-sub-track { height: auto !important; } .mr-sub-stick { position: static !important; height: auto !important; } }

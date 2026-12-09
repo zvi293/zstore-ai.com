@@ -125,10 +125,6 @@
     key.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') key.classList.add('is-down'); });
     ['keyup', 'blur'].forEach(t => key.addEventListener(t, () => key.classList.remove('is-down')));
 
-    // page-scoped: keep the shared WhatsApp bead out of the stage while it is on screen
-    const slab = grid.closest('.mrl');
-    if (slab && hasIO) new IntersectionObserver(es => root.classList.toggle('mr-wa-hold', es[0].isIntersecting)).observe(slab);
-
     // the five-second beads count down once, the first time the stage is properly in view
     // ("Time’s up" is only written if the stage is still on screen, so nobody hears it from elsewhere on the page)
     const timer = $('.mrl-timer'), stage = $('.mrl-stage');

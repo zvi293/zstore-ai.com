@@ -287,8 +287,6 @@
   .pr-tray-grid { gap: 10px; }
   .pr-w { min-height: 96px; padding: 16px 10px 14px; font-size: .9375rem; }
 }
-/* page-scoped: the shared WhatsApp bead steps aside while the weight tray is on screen (class set by pricing.js) */
-html.pr-wa-away .wa-fab.is-on, html.pr-wa-away .wa-fab.is-on + .mail-fab { opacity: 0; visibility: hidden; pointer-events: none; translate: 0 14px; scale: .6; transition: opacity .3s, visibility 0s .3s, translate .45s var(--spring), scale .45s var(--spring); }
 /* no JS: no stage, no tray; the card is a plain, complete list */
 html:not(.js) .pr-card-foot .btn { flex: 0 0 auto; }
 
