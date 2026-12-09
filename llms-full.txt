@@ -154,6 +154,9 @@ A: Yes. When managing the catalog yourself is part of the brief, and for most st
 Q: Do you help with product photography or copy?
 A: I help you plan them, and we decide together who creates them. Tell me in your brief what you already have. If photography or copywriting is missing, we'll settle how it gets done before design starts, because content readiness shapes the timeline.
 
+Q: Can my online store sell to customers in other countries?
+A: Yes, and it's planned during discovery, not bolted on later. We decide which countries you ship to, which currencies prices show in, how shipping is calculated and how sales tax or VAT is collected, usually through your payment provider and a dedicated tax tool. The store is then designed around those rules. For your actual tax obligations, I recommend confirming them with an accountant.
+
 Page: https://zstore-ai.com/services/landing-pages/
 Q: Should my landing page have a navigation menu?
 A: Usually a minimal one, or none at all. Every extra link is a way to leave without taking the action the page exists for. I keep the logo, perhaps a link back to your main site in the footer, and put everything a visitor needs on the page itself.
