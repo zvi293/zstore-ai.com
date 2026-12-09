@@ -100,13 +100,6 @@
   status = 301
   force = true
 
-# http://www straight to the canonical host in one hop (instead of http://www -> https://www -> apex).
-[[redirects]]
-  from = "http://www.zstore-ai.com/*"
-  to = "https://zstore-ai.com/:splat"
-  status = 301
-  force = true
-
 # The legal pages live at their .html URLs (canonical, sitemap, JSON-LD, links). Netlify also
 # serves them without the extension, so fold those duplicates into the canonical URLs.
 [[redirects]]
