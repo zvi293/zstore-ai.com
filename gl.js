@@ -39,6 +39,9 @@
     { kind: 'corner', mat: 0, seg: [0.8, 0, 0], cr: 0.72, hh: 1.1, dz: 0.4 }
   ];
   const NP = MOBILE ? 6 : ALL.length;
+  // the phone layouts (KIT_M, SHOW_M, ROW_M, MOVE_M) only know the 6-piece set: a desktop load (8 pieces) that is later
+  // narrowed under 768px (a side DevTools panel, a resized window) keeps the 8-piece layouts, scaled to fit
+  const phoneKit = () => small() && NP < ALL.length;
   const PIECES = ALL.slice(0, NP);
   PIECES.forEach(p => {
     p.bound = p.kind === 'bar' || p.kind === 'diag' ? Math.hypot(p.b[0], p.b[1], p.b[2]) : p.kind === 'miniz' ? p.s * Math.hypot(2.1, 2.1, 0.46 * 1.7) + 0.02 : 1.72;
@@ -547,7 +550,7 @@ void main(){
   // Fit the whole scene (the built Z on top, the front row at the bottom) between the stage caption and the stage button,
   // so no state of the toy ever covers copy.
   function updateContactCamera() {
-    const r = stageEl.getBoundingClientRect(); const mob = small();
+    const r = stageEl.getBoundingClientRect(); const mob = phoneKit();
     const box = el => el && el.getClientRects().length ? el.getBoundingClientRect() : null;
     const c = box(stageCap), b = box(stageBtn);
     const capB = c ? c.bottom : r.top + 60, btnT = b ? b.top : r.bottom - 60;
@@ -576,7 +579,7 @@ void main(){
     return r;
   }
   function contactTargets() {
-    const mob = small();
+    const mob = phoneKit();
     const kit = mob ? KIT_M : NP < ALL.length ? KIT_T : KIT, show = mob ? SHOW_M : SHOW;
     const zOrder = [2, 1, 0]; // bottom bar, diagonal, top bar
     const ca = Math.cos(TRAY), sa = Math.sin(TRAY);
